@@ -67,7 +67,7 @@ Those chapters are based on the lecture notes. This part will be updated frequen
 | `r if (knitr::is_latex_output()) "Done" else "✅"` | Ch. 5 | [Multiple Regression and Categorical Predictors](05.qmd) | 18--21 |
 | `r if (knitr::is_latex_output()) "Done" else "✅"` | Ch. 6 | [Outliers, Leverage, and Influence](06.qmd) | 21--24 |
 | `r if (knitr::is_latex_output()) "Done" else "✅"` |  | [Exam 2](Exam2-2026F.qmd) | 23 |
-| `r if (knitr::is_latex_output()) "In progress" else "⏳"` | Ch. 7 | [Transformations and Variable Selection](07.qmd) | 24-- |
+| `r if (knitr::is_latex_output()) "Done" else "✅"` | Ch. 7 | [Transformations and Variable Selection](07.qmd) | 24-- |
 <!-- Future lecture coverage will be updated after class. -->
 
 ```{=latex}
