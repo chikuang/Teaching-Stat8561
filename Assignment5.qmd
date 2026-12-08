@@ -1,4 +1,5 @@
 ---
+show-assignment5-solutions: true
 pagetitle: Assignment 5
 execute:
   cache: false
@@ -53,6 +54,16 @@ The PDF must be generated from the submitted source. **HTML alone does not satis
 
 :::
 
+:::: {.content-visible when-meta="show-assignment5-solutions" when-format="html"}
+
+::: {.callout-important title="Solutions"}
+
+Solutions are provided below each part. Expand a **Solution** to see the answer and explanation. Solutions are also included in the [course PDF](https://chikuang.github.io/teaching/2026F_stat8561/STAT8561---Linear-Statistical-Analysis-I.pdf). Equivalent correct explanations and small rounding differences receive credit.
+
+:::
+
+::::
+
 {{< pagebreak >}}
 
 ## Question 1: Transformations and Predictions [10]
@@ -97,11 +108,57 @@ $$
 
 **(a) Read the formula [2].** Write the population model represented by `a5_log`, including its error term **[1]**. Explain why this model is linear in its coefficients **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1a .callout-tip collapse="true" title="Solution 1(a)"}
+
+$$\log(V_i)=\beta_0+\beta_D\log(D_i)+\beta_H\log(H_i)+\varepsilon_i,
+\qquad \varepsilon_i\overset{\mathrm{ind}}{\sim}N(0,\sigma^2).$$
+The response and predictors are transformed, but the coefficients enter additively and to the first power **[1 for the model; 1 for the explanation]**.
+
+:::
+
+::::
+
 **(b) Interpret the diameter coefficient [2].** Hold height fixed. Increase diameter from $D$ to $1.10D$. Calculate the **exact percentage change in fitted median volume**, showing your expression **[1]**. Interpret the result in one sentence **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1b .callout-tip collapse="true" title="Solution 1(b)"}
+
+$$100\{1.10^{1.982650}-1\}=20.800\%. $$
+Holding height fixed, a 10% increase in diameter is associated with a **20.800% increase in fitted median volume**. This is a conditional association in observational data **[1 for the calculation; 1 for the interpretation]**.
+
+:::
+
+::::
 
 **(c) Back-transform [2].** For diameter 12 inches and height 75 feet, calculate the predicted median **[1]** and plug-in predicted mean **[1]**. Report both in cubic feet.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1c .callout-tip collapse="true" title="Solution 1(c)"}
+
+Using $\hat\eta=3.118250$ and $s=0.081386$,
+$$\widehat{\operatorname{median}}(V\mid D=12,H=75)=e^{\hat\eta}=22.607,$$
+$$\widehat E(V\mid D=12,H=75)=e^{\hat\eta+s^2/2}=22.682.$$
+Both predictions are in **cubic feet [1 each]**. The second uses the stated normal-error model on the log scale.
+
+:::
+
+::::
+
 **(d) Compare scales [2].** The goal is to predict mean volume in cubic feet. A student says, "The log model predicts volume better because its SSE is smaller." Explain why these SSE values do not establish that claim **[1]**. Describe a fair comparison. Specify the assessment observations and the response units used to measure prediction errors **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1d .callout-tip collapse="true" title="Solution 1(d)"}
+
+The two SSEs measure errors for different responses: volume and log volume. Their magnitudes are not directly comparable **[1]**. Compare predictions on the **same held-out observations**, using squared errors in **cubic feet squared** (or RMSE in cubic feet); back-transform the log model's predictions for the conditional mean with the appropriate mean correction **[1]**.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -138,6 +195,16 @@ par(a5_par)
 ```
 
 **(e) Read the diagnostics [2].** Choose one panel. Name a visible feature and the model concern it raises **[1]**. Explain why a straight Q-Q plot cannot establish independence between trees **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1e .callout-tip collapse="true" title="Solution 1(e)"}
+
+For example, the raw-volume residual-versus-fitted panel has a curved smooth, suggesting that its conditional mean specification misses a nonlinear pattern **[1]**. Other correctly identified visible diagnostic concerns receive credit. A Q-Q plot assesses the marginal distribution of residuals, not dependence between observations; independence requires information about sampling, ordering, or dependence patterns **[1]**.
+
+:::
+
+::::
 
 **Reading:** [Sections 7.2-7.3: assumptions and transformations](https://chikuang.github.io/teaching/2026F_stat8561/07.html#sec-ch7-assumptions).
 
@@ -181,13 +248,64 @@ The final forward model retains **Education, Catholic, Infant.Mortality, and Agr
 
 **(a) Read the search [2].** State the starting model **[1]**. Can this code remove a term after adding it **[1]**?
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2a .callout-tip collapse="true" title="Solution 2(a)"}
+
+The search starts with the **intercept-only model**, `Fertility ~ 1` **[1]**. It cannot remove a previously added predictor because `direction = "forward"` allows additions only **[1]**.
+
+:::
+
+::::
+
 **(b) Take the first step [2].** Which term is added first **[1]**? Calculate its AIC decrease from the intercept-only model **[1]**. Report the decrease as a positive number.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2b .callout-tip collapse="true" title="Solution 2(b)"}
+
+**Education [1]** has the lowest first-step AIC. The decrease is
+$$373.725-348.422=25.303\quad\textbf{[1]}.$$
+
+:::
+
+::::
 
 **(c) Explain the stopping decision [2].** Should the search add Examination next? Justify your decision using AIC **[1]**. Explain why the lower full-model SSE is insufficient **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2c .callout-tip collapse="true" title="Solution 2(c)"}
+
+**No.** Adding Examination raises AIC from 325.241 to 326.072, so it does not improve the search criterion **[1]**. The full model's lower training SSE alone ignores the cost of adding a parameter; AIC balances fit against model complexity **[1]**.
+
+:::
+
+::::
+
 **(d) Evaluate inference [2].** A student reports a p-value from `summary(a5_selected)`. Explain why selecting the model with these same outcomes affects its usual interpretation **[1]**. Give either a cautious interpretation or a plan to test the association using independent data **[1]**. No new test or p-value is required.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2d .callout-tip collapse="true" title="Solution 2(d)"}
+
+The usual p-value treats the selected formula as fixed in advance and does not account for searching with the same outcomes **[1]**. Treat it as exploratory evidence rather than an unadjusted confirmatory test; alternatively, select the formula on one dataset and test a prespecified association using independent data **[1]**.
+
+:::
+
+::::
+
 **(e) Evaluate the search claim [2].** Does this search guarantee the lowest AIC among all predictor subsets **[1]**? Explain using the permitted search moves **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2e .callout-tip collapse="true" title="Solution 2(e)"}
+
+**No [1].** Forward selection greedily adds a term at each step and never removes it. It therefore examines only a restricted path through the predictor subsets and can miss a better subset requiring different earlier choices **[1]**.
+
+:::
+
+::::
 
 **Reading:** [Section 7.4: variable selection](https://chikuang.github.io/teaching/2026F_stat8561/07.html#sec-ch7-selection).
 
@@ -251,7 +369,29 @@ knitr::kable(data.frame(Lambda = a5_lasso$lambda,
 
 **(a) Read the inputs [2].** Which column does `[, -1]` remove from `model.matrix()` **[1]**? Does the fitted model still have an intercept? Explain using `intercept = TRUE` **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3a .callout-tip collapse="true" title="Solution 3(a)"}
+
+`[, -1]` removes the **constant intercept column** from `model.matrix()` **[1]**. The fitted model still has an intercept: `intercept = TRUE` tells `glmnet` to estimate it separately **[1]**.
+
+:::
+
+::::
+
 **(b) Apply the one-SE rule [3].** Report `lambda.min` **[1]**, the one-SE MSE threshold **[1]**, and `lambda.1se` **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3b .callout-tip collapse="true" title="Solution 3(b)"}
+
+The smallest CV MSE is 2.859 at **`lambda.min = 0.050` [1]**. The one-SE threshold is
+$$2.859+0.430=3.289\quad\textbf{[1]}.$$
+The largest listed lambda with CV MSE no greater than this threshold is **`lambda.1se = 0.200` [1]**, whose CV MSE is 3.124. Small differences from using unrounded output are acceptable.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -272,9 +412,39 @@ knitr::kable(a5_coef_table, digits = 3, row.names = FALSE)
 
 **(c) Shrinkage and selection [2].** List the sensors with nonzero coefficients in the one-SE lasso **[1]**. Use the table to explain how ridge and lasso differ in variable selection **[1]**. Exclude the intercept.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3c .callout-tip collapse="true" title="Solution 3(c)"}
+
+The one-SE lasso retains **x1, x2, and x3 [1]**. In the table, ridge shrinks all six slopes but leaves them nonzero; lasso sets x4, x5, and x6 exactly to zero and therefore performs variable selection **[1]**.
+
+:::
+
+::::
+
 **(d) Read `standardize = TRUE` [2].** Why can changing predictor units change a coefficient penalty **[1]**? During CV, which observations should determine the centring and scaling **[1]**? Assume the inputs have not already been standardized.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3d .callout-tip collapse="true" title="Solution 3(d)"}
+
+Changing a predictor's units changes the coefficient needed for the same fitted relationship, which changes an unstandardized absolute-value or squared-coefficient penalty **[1]**. In each CV iteration, estimate centring and scaling from **that iteration's training observations only**, then apply those values to its held-out fold **[1]**.
+
+:::
+
+::::
+
 **(e) Read `alpha` [1].** Replace `alpha = 1` with `alpha = 0.5`. Name the penalty family and explain what 0.5 controls **[1]**. Lambda is still tuned at this fixed alpha.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3e .callout-tip collapse="true" title="Solution 3(e)"}
+
+This is **elastic net**. Alpha 0.5 gives an equal mixture of the L1 and L2 penalty components under `glmnet`'s convention, while lambda controls the overall penalty strength **[1]**.
+
+:::
+
+::::
 
 **Reading:** [Section 7.5: ridge, lasso, and elastic net](https://chikuang.github.io/teaching/2026F_stat8561/07.html#sec-ch7-regularization). The [glmnet CV documentation](https://glmnet.stanford.edu/reference/cv.glmnet.html) describes the supplied R arguments.
 
@@ -303,7 +473,27 @@ knitr::kable(data.frame(Procedure = c("Prespecified one-SE lasso",
 
 **(a) Track the observations [2].** In one CV iteration, one group is reserved for validation. How many observations remain for estimating coefficients **[1]**? How many observations fit the final model used by `predict()` **[1]**?
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4a .callout-tip collapse="true" title="Solution 4(a)"}
+
+Each CV fit estimates coefficients using $90-18=\mathbf{72}$ observations **[1]**. The final fitted model uses **all 90 training observations [1]** at the selected lambda.
+
+:::
+
+::::
+
 **(b) Interpret the result [2].** Which procedure has lower test RMSE? Calculate the difference **[1]**. Explain what this result shows and give one limitation of using a single test sample **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4b .callout-tip collapse="true" title="Solution 4(b)"}
+
+The prespecified one-SE lasso has the lower RMSE: $1.612-1.270=\mathbf{0.342}$ using the displayed values **[1]**. Using unrounded output gives 0.341, which is also accepted. It predicts these held-out cases more accurately than the training-mean baseline, but performance on one sample of 30 cases is uncertain and does not guarantee superiority on every future sample **[1]**.
+
+:::
+
+::::
 
 **(c) Find and repair leakage [3].** Read this flawed workflow. It uses the same data and split.
 
@@ -318,9 +508,39 @@ pred_bad <- predict(refit, newdata = a5_test)
 
 `a5_dat` contains both training and test data. Which step lets test outcomes affect the chosen formula **[1]**? Why does refitting the coefficients not remove that problem **[1]**? Give a corrected sequence from splitting the data to final assessment **[1]**. Use prose or pseudocode.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4c .callout-tip collapse="true" title="Solution 4(c)"}
+
+`step(all_fit, ...)` chooses the formula using a model fitted to **all observations, including the test outcomes [1]**. Refitting only the coefficients does not undo the test outcomes' influence on the chosen predictors **[1]**. Split first; carry out preprocessing and model selection within the training data (and inside each training fold if using CV), choose the procedure, refit on all training observations, and evaluate once on the untouched test set **[1]**.
+
+:::
+
+::::
+
 **(d) Reusing the test set [2].** The analyst now tries many alpha values. They keep whichever has the lowest RMSE on the same 30 test cases. Why is this no longer an independent final assessment **[1]**? Describe one valid plan for tuning and evaluating the revised procedure **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4d .callout-tip collapse="true" title="Solution 4(d)"}
+
+Choosing alpha by the same test errors uses test outcomes for tuning, so the resulting test score is no longer an independent final assessment **[1]**. Tune alpha and lambda by CV within the training data, refit there, and evaluate on a **fresh untouched test sample**; nested CV is another valid plan for evaluating the full tuning procedure **[1]**.
+
+:::
+
+::::
+
 **(e) Compare error scales [1].** Question 3 reports CV MSE; Question 4 reports test RMSE. State their units relative to the response. Explain how to put them on comparable numerical scales.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4e .callout-tip collapse="true" title="Solution 4(e)"}
+
+MSE has **squared response units** and RMSE has **response units**. Take the square root of MSE, or square RMSE, to compare the numerical scales **[1]**. CV and test values still describe different assessment observations and training-set sizes.
+
+:::
+
+::::
 
 **Reading:** [Section 7.6: evaluate the complete procedure](https://chikuang.github.io/teaching/2026F_stat8561/07.html#sec-ch7-validation).
 
