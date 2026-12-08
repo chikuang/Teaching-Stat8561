@@ -4,6 +4,12 @@ engine: knitr
 
 # Preface {.unnumbered}
 
+## Thank you
+
+Our classes for STAT 8561 have now come to an end! Thank you for taking the course and for your participation, questions, and hard work throughout the semester. I hope you have learned something useful, gained confidence in statistical modelling, and enjoyed our time together. Wishing you all a relaxing winter break and the very best in your future studies and research! `r if (knitr::is_html_output()) "😸😊" else ""`
+
+## Description
+
 The topic of this course includes statistical inference, Multivariate normal distribution, distribution of quadratic forms, linear models, regression models and experimental design models.
 
 The course moves from Gaussian linear-model theory to regression, experimental comparisons, and model checking. [Chapter 6](06.qmd) distinguishes outliers, leverage, and influence. [Chapter 7](07.qmd) develops transformations and variable selection, including ridge and lasso. Later units develop experimental design, broader model checks, prediction assessment, and logistic regression. Poisson regression and fuller GLM theory remain supplementary reading. Advanced extensions are collected under **Optional topic**.
@@ -52,6 +58,10 @@ See [Instruction](Project-Instructions.qmd) for the project description, require
 
 - [ ] [Report](Project-Report.qmd): Due on December 13, 2026 (20%)
 
+```{=latex}
+\newpage
+```
+
 ## Topics and Corresponding Lectures
 
 Those chapters are based on the lecture notes. This part will be updated frequently.
@@ -68,12 +78,8 @@ Those chapters are based on the lecture notes. This part will be updated frequen
 | `r if (knitr::is_latex_output()) "Done" else "✅"` | Ch. 6 | [Outliers, Leverage, and Influence](06.qmd) | 21--24 |
 | `r if (knitr::is_latex_output()) "Done" else "✅"` |  | [Exam 2](Exam2-2026F.qmd) | 23 |
 | `r if (knitr::is_latex_output()) "Done" else "✅"` | Ch. 7 | [Transformations and Variable Selection](07.qmd) | 24--27 |
-|  |  | Wrap up | 28 |
+| `r if (knitr::is_latex_output()) "Done" else "✅"` |  | Wrap up | 28 |
 <!-- Future lecture coverage will be updated after class. -->
-
-```{=latex}
-\newpage
-```
 
 **Optional topic**
 
